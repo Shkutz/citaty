@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Цитаты</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Цитаты">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#ececef">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<style>
+:root{--bg:#ececef;--card:#fff;--back:#f8f8f9;--ink:#1c1c1e;--soft:#5c5c61;--line:#e2e2e6;--field:#dcdce0;--on:#1c1c1e;--onink:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--back:#161618;--ink:#f2f2f4;--soft:#a5a5ab;--line:#333337;--field:#2a2a2d;--on:#f2f2f4;--onink:#1c1c1e}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--bg)}
+body{color:var(--ink);font:16px/1.45 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+button,input,textarea{font:inherit;color:inherit;border:0;margin:0;border-radius:0;-webkit-appearance:none;appearance:none}
+button{background:transparent;padding:0;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid #0a84ff;outline-offset:2px}
+textarea,input{outline:0}
+.serif{font-family:ui-serif,"New York",Georgia,serif}
+.view{position:absolute;top:0;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;padding:16px 20px 0}
+.scroll{overflow-y:auto;-webkit-overflow-scrolling:touch;padding-bottom:140px}
+h1{font-size:34px;line-height:1.15;font-weight:700;letter-spacing:-.6px;margin:0}
+.row{display:flex;align-items:center;justify-content:space-between}
+.round{width:44px;height:44px;border-radius:22px;background:var(--card);display:flex;align-items:center;justify-content:center;position:relative}
+.dot{position:absolute;top:0;right:0;width:12px;height:12px;border-radius:6px;background:#ff3b30}
+#find{width:100%;height:44px;border-radius:12px;background:var(--field);padding:0 14px;margin:12px 0}
+::-webkit-input-placeholder{color:var(--soft);opacity:1}
+.group{background:var(--card);border-radius:18px;padding:0 18px}
+.item{display:block;width:100%;text-align:left;padding:16px 0;border-bottom:1px solid var(--line)}
+.item:last-child{border-bottom:0}
+.item .serif{font-size:18px;line-height:1.4;overflow-wrap:break-word;word-wrap:break-word;white-space:pre-wrap}
+.item small{display:block;margin-top:8px;font-size:14px;color:var(--soft)}
+.empty{text-align:center;color:var(--soft);padding:22vh 20px 0}
+.empty b{display:block;font-size:20px;color:var(--ink);margin-bottom:6px}
+.seg{display:flex;background:var(--field);border-radius:12px;padding:3px}
+.seg button{flex:1;height:44px;border-radius:10px;color:var(--soft)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 4px rgba(0,0,0,.14)}
+#deck{position:absolute;left:28px;right:28px;top:92px;bottom:130px;bottom:calc(130px + env(safe-area-inset-bottom));max-height:600px}
+.sheet{position:absolute;top:0;left:0;right:0;bottom:0;border-radius:22px;background:var(--back);border:1px solid var(--line)}
+#card{background:var(--card);overflow:hidden;box-shadow:0 12px 34px rgba(0,0,0,.13);display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;touch-action:pan-y}
+.pad{flex:none;background:#ffcc00;border-bottom:2px dotted #c99f00}
+#ctext{flex:1;min-height:0;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 26px}
+.mark{font-size:100px;line-height:80px;height:54px;color:#ffcc00}
+#ctext p{margin:12px 0 0;line-height:1.36;overflow-wrap:break-word;word-wrap:break-word;white-space:pre-wrap}
+#cfoot{flex:none;margin:0 26px;padding:14px 0 18px;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline}
+#cbook{font-weight:600;min-width:0;overflow-wrap:break-word;word-wrap:break-word}
+#cpage{flex:none;color:var(--soft);font-size:15px;margin-left:12px}
+#bar{position:absolute;left:0;right:0;bottom:0;max-width:560px;margin:0 auto;padding:0 20px 20px;padding-bottom:calc(14px + env(safe-area-inset-bottom));display:flex;align-items:center}
+.tabs{flex:1;display:flex;background:var(--card);border-radius:30px;padding:5px;margin-right:12px;box-shadow:0 6px 24px rgba(0,0,0,.16)}
+.tabs button{flex:1;height:50px;border-radius:25px;color:var(--soft)}
+.tabs button[aria-pressed=true]{background:var(--on);color:var(--onink);font-weight:600}
+#add{flex:none;width:60px;height:60px;border-radius:30px;background:#ffcc00;display:flex;align-items:center;justify-content:center;box-shadow:0 6px 24px rgba(0,0,0,.16)}
+.over{background:var(--bg);z-index:5;max-width:none}
+.over>div{max-width:520px;margin:0 auto}
+.txt{height:44px;color:var(--soft);font-size:17px}
+.go{height:44px;padding:0 18px;border-radius:22px;background:#ffcc00;color:#1c1c1e;font-weight:600}
+.note{background:var(--card);border-radius:22px;overflow:hidden;margin:16px 0}
+#fq{display:block;width:100%;height:230px;padding:18px 22px;resize:none;background:transparent;font-size:22px;line-height:1.4}
+.line{display:flex;align-items:center;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}
+.line label{width:96px;flex:none}
+.line input{flex:1;min-width:0;width:100%;height:54px;background:transparent}
+#books{display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;margin:12px 0}
+#books button{flex:none;height:44px;padding:0 16px;border-radius:22px;background:var(--field);margin-right:8px;white-space:nowrap}
+.big{display:block;width:100%;height:56px;border-radius:28px;background:var(--card);font-size:17px;font-weight:600;margin-top:12px}
+.dark{background:var(--on);color:var(--onink)}
+.red{color:#d70015}
+@media (prefers-color-scheme:dark){.red{color:#ff6961}}
+.stat{background:#ffcc00;color:#1c1c1e;border-radius:22px;padding:24px;margin:18px 0 6px}
+.stat b{display:block;font-size:76px;line-height:1;letter-spacing:-3px}
+.stat span{display:block;font-size:18px;font-weight:600;margin:4px 0 16px}
+.help{color:var(--soft);font-size:15px;margin:16px 4px}
+#paste{display:block;width:100%;height:90px;border-radius:14px;background:var(--card);padding:12px 14px;margin-top:12px;font-size:16px}
+#toast{position:absolute;z-index:9;left:20px;right:20px;bottom:110px;bottom:calc(104px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;background:var(--on);color:var(--onink);border-radius:16px;padding:6px 18px;min-height:52px;display:flex;align-items:center;justify-content:space-between}
+#toast button{color:#ffcc00;font-weight:600;height:44px;margin-left:16px}
+@media (prefers-color-scheme:dark){#toast button{color:#7a5c00}}
+ol{padding-left:22px;font-size:18px;line-height:1.5}ol li{margin-bottom:12px}
+</style>
+</head>
+<body>
+
+<div class="view scroll" id="vList">
+  <div class="row"><h1>Цитаты</h1><button class="round" id="openCopy" aria-label="Копия базы"><svg width="22" height="22" viewBox="0 0 22 22" fill="currentColor"><circle cx="4" cy="11" r="2"/><circle cx="11" cy="11" r="2"/><circle cx="18" cy="11" r="2"/></svg><span class="dot" id="dot" hidden></span></button></div>
+  <input id="find" type="search" placeholder="Поиск по тексту и книге" aria-label="Поиск" autocomplete="off">
+  <div class="group" id="list"></div>
+  <div class="empty" id="none" hidden><b id="noneT"></b><span id="noneS"></span></div>
+</div>
+
+<div class="view" id="vSwipe" hidden>
+  <div class="seg"><button id="mOrd">По очереди</button><button id="mRnd">Вразброс</button></div>
+  <div id="deck">
+    <div class="sheet" style="-webkit-transform:rotate(3deg);transform:rotate(3deg)"></div>
+    <div class="sheet" id="card">
+      <div class="pad" style="height:34px"></div>
+      <div id="ctext"><div class="mark serif" aria-hidden="true">«</div><p class="serif" id="cq"></p></div>
+      <div id="cfoot"><span id="cbook"></span><span id="cpage"></span></div>
+    </div>
+  </div>
+  <div class="empty" id="noCards" hidden><b>Листать пока нечего</b>Добавь первую цитату кнопкой «плюс»</div>
+</div>
+
+<div id="bar">
+  <div class="tabs"><button id="tList">Все цитаты</button><button id="tSwipe">Свайп</button></div>
+  <button id="add" aria-label="Добавить цитату"><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#1c1c1e" stroke-width="2.6" stroke-linecap="round"><path d="M13 4v18M4 13h18"/></svg></button>
+</div>
+
+<div class="view over scroll" id="vForm" hidden><div>
+  <div class="row"><button class="txt" id="fCancel">Отмена</button><b id="fTitle"></b><button class="go" id="fSave">Готово</button></div>
+  <div class="note"><div class="pad" style="height:26px"></div><textarea id="fq" class="serif" placeholder="Текст цитаты" aria-label="Текст цитаты"></textarea></div>
+  <div class="group">
+    <div class="line"><label for="fb">Книга</label><input id="fb" placeholder="Можно не указывать" autocomplete="off"></div>
+    <div class="line"><label for="fp">Страница</label><input id="fp" placeholder="Можно не указывать" inputmode="numeric" autocomplete="off"></div>
+  </div>
+  <div id="books"></div>
+  <button class="big red" id="fDel">Удалить цитату</button>
+</div></div>
+
+<div class="view over scroll" id="vCopy" hidden><div>
+  <div class="row"><h1>Копия базы</h1><button class="round" id="cClose" aria-label="Закрыть"><svg width="18" height="18" viewBox="0 0 18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 3l12 12M15 3L3 15"/></svg></button></div>
+  <div class="stat"><b id="sN">0</b><span id="sW"></span><div id="sC"></div></div>
+  <button class="big dark" id="bSave">Сохранить копию</button>
+  <button class="big" id="bLoad">Восстановить из копии</button>
+  <input type="file" id="file" hidden>
+  <p class="help">После «Сохранить копию» выбери «Сохранить в Файлы» и папку в iCloud Drive. Если сменишь телефон или удалишь иконку, цитаты вернутся из этого файла.</p>
+  <p class="help">Если файл не сохраняется, скопируй базу текстом и вставь в Заметки. Чтобы вернуть, вставь этот текст сюда.</p>
+  <button class="big" id="bText">Скопировать текстом</button>
+  <textarea id="paste" placeholder="Вставь сюда текст копии" aria-label="Текст копии"></textarea>
+  <button class="big" id="bPaste">Восстановить из текста</button>
+</div></div>
+
+<div class="view over scroll" id="vInstall" hidden style="z-index:8"><div>
+  <img src="icon-180.png" alt="" width="92" height="92" style="border-radius:21px;display:block;margin:24px 0 18px">
+  <h1>Поставь «Цитаты» на экран «Домой»</h1>
+  <ol style="margin-top:22px">
+    <li>Открой эту страницу в Safari.</li>
+    <li>Нажми «Поделиться» (квадрат со стрелкой вверх).</li>
+    <li>Выбери «На экран "Домой"», затем «Добавить».</li>
+    <li>Дальше открывай приложение только с иконки.</li>
+  </ol>
+  <p class="help">У иконки и у Safari память раздельная: цитаты, записанные здесь, в приложении на экране «Домой» не появятся.</p>
+  <button class="big" id="iSkip">Посмотреть в браузере</button>
+</div></div>
+
+<div id="toast" role="status" hidden><span id="toastT"></span><button id="toastB"></button></div>
+
+<script>
+/* Обычный старый JavaScript, чтобы работало и на старых iOS. */
+(function () {
+  'use strict';
+  function $(id) { return document.getElementById(id); }
+  var KEY = 'citaty.v1', PREF = 'citaty.pref', DRAFT = 'citaty.draft';
+  var items = {};      /* id -> {id,q,b,p,c,u,d}; d = удалена */
+  var pref = { rnd: true, tab: 'list', copyAt: 0 };
+  var editing = null, deck = [], pos = 0, formOpen = false;
+
+  function lsGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+
+  /* ---------- база: две копии, localStorage и IndexedDB ---------- */
+  var idb = null;
+  function toArr() { var a = [], k; for (k in items) if (items.hasOwnProperty(k)) a.push(items[k]); return a; }
+  function clean(x) {
+    if (!x || typeof x !== 'object' || typeof x.id !== 'string' || typeof x.q !== 'string') return null;
+    return { id: x.id, q: x.q, b: String(x.b || ''), p: String(x.p || ''), c: +x.c || 0, u: +x.u || 0, d: x.d ? 1 : 0 };
+  }
+  function merge(arr) {
+    if (!arr || !arr.length) return;
+    for (var i = 0; i < arr.length; i++) {
+      var x = clean(arr[i]);
+      if (x && (!items['_' + x.id] || items['_' + x.id].u < x.u)) items['_' + x.id] = x;
+    }
+  }
+  function openDb(done) {
+    var over = false;
+    function fin(ok) { if (!over) { over = true; done(ok); } }
+    try {
+      var r = indexedDB.open('citaty', 1);
+      r.onupgradeneeded = function () { r.result.createObjectStore('kv'); };
+      r.onerror = function () { fin(false); };
+      r.onsuccess = function () {
+        try {
+          var db = r.result, g = db.transaction('kv').objectStore('kv').get('items');
+          g.onerror = function () { fin(false); };
+          g.onsuccess = function () {
+            idb = db;            /* пишем в эту копию только после чтения */
+            merge(g.result);
+            if (over) { save(); draw(); } else fin(true);
+          };
+        } catch (e) { fin(false); }
+      };
+    } catch (e) { fin(false); }
+    setTimeout(function () { fin(false); }, 1500);
+  }
+  function save(cb) {
+    var a = toArr(), ls = lsSet(KEY, a);
+    function end(ok) { if (cb) cb(ls || ok); cb = null; }
+    if (!idb) return end(false);
+    try {
+      var t = idb.transaction('kv', 'readwrite');
+      t.objectStore('kv').put(a, 'items');
+      t.oncomplete = function () { end(true); };
+      t.onerror = t.onabort = function () { end(false); };
+    } catch (e) { idb = null; end(false); }
+  }
+  function live() {
+    return toArr().filter(function (x) { return !x.d; }).sort(function (a, b) { return b.c - a.c || (a.id < b.id ? 1 : -1); });
+  }
+  function savePref() { lsSet(PREF, pref); }
+
+  /* ---------- мелочи ---------- */
+  function plural(n) {
+    var a = n % 10, b = n % 100;
+    return a === 1 && b !== 11 ? 'цитата' : a > 1 && a < 5 && (b < 12 || b > 14) ? 'цитаты' : 'цитат';
+  }
+  function trimQ(s) {
+    s = s.replace(/^\s+|\s+$/g, '');
+    var m = /^[«"“„]([^«»"“”„]+)[»"”“]$/.exec(s);
+    return m ? m[1].replace(/^\s+|\s+$/g, '') : s;
+  }
+  function pageTxt(p) { return /^\d/.test(p) ? 'стр. ' + p : p; }
+  function srcTxt(x) { return x.b && x.p ? x.b + ', ' + pageTxt(x.p) : x.b || (x.p ? pageTxt(x.p) : ''); }
+  var tt = null;
+  function toast(text, btn, fn) {
+    clearTimeout(tt);
+    $('toastT').textContent = text;
+    $('toastB').textContent = btn || '';
+    $('toastB').hidden = !btn;
+    $('toastB').onclick = function () { $('toast').hidden = true; if (fn) fn(); };
+    $('toast').hidden = false;
+    tt = setTimeout(function () { $('toast').hidden = true; }, btn ? 6000 : 3500);
+  }
+  function saved(msg, btn, fn) {
+    save(function (ok) {
+      if (!ok) toast('Не удалось сохранить: память телефона недоступна. Сделай копию.');
+      else if (msg) toast(msg, btn, fn);
+    });
+  }
+  function fresh() { var n = 0; toArr().forEach(function (x) { if (x.u > pref.copyAt) n++; }); return n; }
+
+  /* ---------- экраны ---------- */
+  function draw() { drawList(); drawCopy(); drawSwipe(); }
+  function drawList() {
+    var all = live(), s = $('find').value.toLowerCase().replace(/^\s+|\s+$/g, ''), box = $('list');
+    var a = !s ? all : all.filter(function (x) { return (x.q + ' ' + x.b).toLowerCase().indexOf(s) >= 0; });
+    box.textContent = '';
+    var f = document.createDocumentFragment();
+    a.forEach(function (x) {
+      var b = document.createElement('button'), q = document.createElement('div'), t = srcTxt(x);
+      b.className = 'item'; q.className = 'serif';
+      q.textContent = '«' + x.q + '»';
+      b.appendChild(q);
+      if (t) { var m = document.createElement('small'); m.textContent = t; b.appendChild(m); }
+      b.onclick = function () { openForm(x); };
+      f.appendChild(b);
+    });
+    box.appendChild(f);
+    box.hidden = !a.length;
+    $('none').hidden = !!a.length;
+    $('find').hidden = !all.length;
+    $('noneT').textContent = all.length ? 'Ничего не нашлось' : 'Здесь будут твои цитаты';
+    $('noneS').textContent = all.length ? 'Попробуй другое слово' : 'Нажми на плюс и запиши первую';
+    $('dot').hidden = fresh() < 5;
+  }
+  function drawCopy() {
+    var n = live().length, f = fresh();
+    $('sN').textContent = n;
+    $('sW').textContent = plural(n) + ' в телефоне';
+    $('sC').textContent = !pref.copyAt ? 'Копию ещё не делали.' :
+      'Последняя копия: ' + new Date(pref.copyAt).toLocaleDateString('ru-RU') + '. ' + (f ? 'С тех пор есть изменения: ' + f + '.' : 'Всё сохранено.');
+  }
+  function build(keep) {
+    var a = live(), i, j, t;
+    if (pref.rnd) for (i = a.length - 1; i > 0; i--) { j = Math.floor(Math.random() * (i + 1)); t = a[i]; a[i] = a[j]; a[j] = t; }
+    deck = a.map(function (x) { return x.id; });
+    pos = 0;
+    if (keep && (i = deck.indexOf(keep)) >= 0) {
+      if (pref.rnd) { deck.splice(i, 1); deck.unshift(keep); } else pos = i;
+    }
+  }
+  function drawSwipe() {
+    var cur = deck[pos], all = live();
+    var known = deck.filter(function (id) { return items['_' + id] && !items['_' + id].d; });
+    if (known.length !== all.length || deck.length !== all.length) build(cur);
+    $('mRnd').setAttribute('aria-pressed', pref.rnd);
+    $('mOrd').setAttribute('aria-pressed', !pref.rnd);
+    $('deck').hidden = !deck.length;
+    $('noCards').hidden = !!deck.length;
+    if (!deck.length) return;
+    var x = items['_' + deck[pos]], L = x.q.length;
+    $('cq').textContent = x.q;
+    $('cq').style.fontSize = (L < 60 ? 32 : L < 130 ? 28 : L < 240 ? 24 : L < 420 ? 20 : 18) + 'px';
+    $('ctext').scrollTop = 0;
+    $('cbook').textContent = x.b;
+    $('cpage').textContent = x.p ? pageTxt(x.p) : '';
+    $('cfoot').hidden = !x.b && !x.p;
+  }
+  function tab(t) {
+    pref.tab = t; savePref();
+    $('vList').hidden = t !== 'list';
+    $('vSwipe').hidden = t !== 'swipe';
+    $('tList').setAttribute('aria-pressed', t === 'list');
+    $('tSwipe').setAttribute('aria-pressed', t === 'swipe');
+  }
+
+  /* ---------- свайп ---------- */
+  var card = $('card'), x0 = null, y0 = 0, dx = 0, dir = 0, busy = false;
+  function place(x, anim, op) {
+    var t = 'translateX(' + x + 'px) rotate(' + x / 28 + 'deg)';
+    card.style.webkitTransition = card.style.transition = anim ? 'all .2s ease-out' : 'none';
+    card.style.webkitTransform = card.style.transform = x ? t : 'none';
+    card.style.opacity = op === undefined ? 1 : op;
+  }
+  function step(d) {
+    if (busy || deck.length < 2) return place(0, true);
+    busy = true;
+    place(-d * 420, true, 0);
+    setTimeout(function () {
+      var last = deck[pos];
+      pos += d;
+      if (pos >= deck.length) {
+        if (pref.rnd) { build(); if (deck[0] === last) deck.push(deck.shift()); }
+        pos = 0;
+      }
+      if (pos < 0) pos = deck.length - 1;
+      drawSwipe();
+      place(0, false, 0);
+      setTimeout(function () { place(0, true, 1); busy = false; }, 30);
+    }, 190);
+  }
+  function down(x, y) { if (!busy) { x0 = x; y0 = y; dx = 0; dir = 0; } }
+  function move(x, y, e) {
+    if (x0 === null) return;
+    var ax = Math.abs(x - x0), ay = Math.abs(y - y0);
+    if (!dir && (ax > 8 || ay > 8)) dir = ax > ay ? 1 : 2;
+    if (dir === 1) { if (e.cancelable) e.preventDefault(); dx = x - x0; place(dx, false); }
+  }
+  function up() {
+    if (x0 === null) return;
+    x0 = null;
+    if (dir !== 1) return;
+    if (dx < -60) step(1); else if (dx > 60) step(-1); else place(0, true);
+  }
+  card.addEventListener('touchstart', function (e) { down(e.touches[0].clientX, e.touches[0].clientY); });
+  card.addEventListener('touchmove', function (e) { move(e.touches[0].clientX, e.touches[0].clientY, e); }, { passive: false });
+  card.addEventListener('touchend', up);
+  card.addEventListener('touchcancel', up);
+  card.addEventListener('mousedown', function (e) { down(e.clientX, e.clientY); });
+  window.addEventListener('mousemove', function (e) { move(e.clientX, e.clientY, e); });
+  window.addEventListener('mouseup', up);
+  window.addEventListener('keydown', function (e) {
+    if ($('vSwipe').hidden || formOpen) return;
+    if (e.key === 'ArrowRight') step(1);
+    if (e.key === 'ArrowLeft') step(-1);
+  });
+  function mode(r) { pref.rnd = r; savePref(); build(deck[pos]); drawSwipe(); }
+
+  /* ---------- форма ---------- */
+  function openForm(x, dr) {
+    editing = x || null; formOpen = true;
+    var v = dr || x || { q: '', b: '', p: '' };
+    $('fTitle').textContent = x ? 'Правка' : 'Новая цитата';
+    $('fq').value = v.q; $('fb').value = v.b; $('fp').value = v.p;
+    $('fDel').hidden = !x;
+    $('vForm').hidden = false; $('vForm').scrollTop = 0;
+    drawBooks();
+    if (!x) $('fq').focus();
+  }
+  function closeForm() {
+    formOpen = false; editing = null;
+    try { localStorage.removeItem(DRAFT); } catch (e) {}
+    if (document.activeElement) document.activeElement.blur();
+    $('vForm').hidden = true;
+    window.scrollTo(0, 0);
+  }
+  function draft() {
+    if (formOpen) lsSet(DRAFT, { id: editing ? editing.id : '', q: $('fq').value, b: $('fb').value, p: $('fp').value });
+  }
+  function drawBooks() {
+    var s = $('fb').value.toLowerCase(), seen = {}, box = $('books'), n = 0;
+    box.textContent = '';
+    live().forEach(function (x) {
+      if (!x.b || seen['_' + x.b] || n > 9 || x.b.toLowerCase() === s || x.b.toLowerCase().indexOf(s) < 0) return;
+      seen['_' + x.b] = 1; n++;
+      var b = document.createElement('button');
+      b.textContent = x.b;
+      b.onclick = function () { $('fb').value = x.b; draft(); drawBooks(); };
+      box.appendChild(b);
+    });
+  }
+  function put(x) { items['_' + x.id] = x; }
+  function submit() {
+    var q = trimQ($('fq').value);
+    if (!q) { toast('Сначала впиши текст цитаты'); $('fq').focus(); return; }
+    var now = Date.now(), old = editing;
+    put({
+      id: old ? old.id : now.toString(36) + Math.random().toString(36).slice(2, 8),
+      q: q, b: $('fb').value.replace(/^\s+|\s+$/g, ''), p: $('fp').value.replace(/^\s+|\s+$/g, ''),
+      c: old ? old.c : now, u: now, d: 0
+    });
+    save(function (ok) {
+      if (!ok) { toast('Не удалось сохранить: память телефона недоступна. Скопируй текст.'); return; }
+      closeForm(); draw(); toast(old ? 'Исправлено' : 'Записано');
+    });
+  }
+  function del() {
+    var x = editing;
+    put({ id: x.id, q: x.q, b: x.b, p: x.p, c: x.c, u: Date.now(), d: 1 });
+    closeForm(); draw();
+    saved('Цитата удалена', 'Вернуть', function () {
+      put({ id: x.id, q: x.q, b: x.b, p: x.p, c: x.c, u: Date.now(), d: 0 });
+      draw(); saved();
+    });
+  }
+
+  /* ---------- копия ---------- */
+  function dump() { return JSON.stringify({ app: 'citaty', v: 1, items: live() }, null, 1); }
+  function copied(at) { pref.copyAt = at; savePref(); draw(); toast('Копия сделана'); }
+  function backup() {
+    if (!live().length) return toast('Пока нечего копировать');
+    var at = Date.now(), d = new Date(), txt = dump(), f = null;
+    function two(n) { return (n < 10 ? '0' : '') + n; }
+    var name = 'Цитаты ' + d.getFullYear() + '-' + two(d.getMonth() + 1) + '-' + two(d.getDate()) + '.json';
+    try { f = new File([txt], name, { type: 'application/json' }); } catch (e) {}
+    if (f && navigator.canShare && navigator.canShare({ files: [f] })) {
+      navigator.share({ files: [f] }).then(function () { copied(at); }, function (e) {
+        if (!e || e.name !== 'AbortError') toast('Файл не сохранился. Скопируй базу текстом, кнопка ниже.');
+      });
+      return;
+    }
+    if (navigator.standalone) return toast('На этом iOS файл не сохранить. Скопируй базу текстом, кнопка ниже.');
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([txt], { type: 'application/json' }));
+    a.download = name;
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    copied(at);
+  }
+  function copyText() {
+    if (!live().length) return toast('Пока нечего копировать');
+    var at = Date.now(), t = document.createElement('textarea'), ok = false;
+    t.value = dump(); t.readOnly = true; t.style.cssText = 'position:fixed;top:0;left:0;opacity:0;font-size:16px';
+    document.body.appendChild(t); t.focus(); t.select(); t.setSelectionRange(0, t.value.length);
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(t);
+    if (ok) { copied(at); toast('Скопировано. Вставь текст в Заметки.'); } else toast('Не получилось скопировать');
+  }
+  function restore(txt) {
+    var a, n = 0, now = Date.now();
+    try { a = JSON.parse(txt); a = a.items || a; } catch (e) { a = null; }
+    if (!a || typeof a.forEach !== 'function') return toast('Это не похоже на копию базы');
+    a.forEach(function (r) {
+      var x = clean(r); if (!x || x.d) return;
+      var o = items['_' + x.id];
+      if (o && !o.d && o.u >= x.u) return;
+      if (o && o.d) x.u = now;
+      put(x); n++;
+    });
+    $('paste').value = '';
+    draw(); saved(n ? 'Восстановлено: ' + n : 'Все цитаты из копии уже здесь');
+  }
+
+  /* ---------- кнопки ---------- */
+  $('tList').onclick = function () { tab('list'); };
+  $('tSwipe').onclick = function () { tab('swipe'); drawSwipe(); };
+  $('mRnd').onclick = function () { mode(true); };
+  $('mOrd').onclick = function () { mode(false); };
+  $('add').onclick = function () { openForm(); };
+  $('find').oninput = drawList;
+  $('fCancel').onclick = closeForm;
+  $('fSave').onclick = submit;
+  $('fDel').onclick = del;
+  $('fq').oninput = $('fp').oninput = draft;
+  $('fb').oninput = function () { draft(); drawBooks(); };
+  $('openCopy').onclick = function () { drawCopy(); $('vCopy').hidden = false; };
+  $('cClose').onclick = function () { $('vCopy').hidden = true; };
+  $('bSave').onclick = backup;
+  $('bText').onclick = copyText;
+  $('bLoad').onclick = function () { $('file').click(); };
+  $('bPaste').onclick = function () { restore($('paste').value); };
+  $('file').onchange = function () {
+    var f = this.files[0]; if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { restore(r.result); };
+    r.onerror = function () { toast('Файл не читается'); };
+    r.readAsText(f); this.value = '';
+  };
+  $('iSkip').onclick = function () { $('vInstall').hidden = true; };
+
+  /* ---------- запуск ---------- */
+  var p = lsGet(PREF);
+  if (p) { pref.rnd = p.rnd !== false; pref.tab = p.tab === 'swipe' ? 'swipe' : 'list'; pref.copyAt = +p.copyAt || 0; }
+  var app = navigator.standalone || (window.matchMedia && matchMedia('(display-mode: standalone)').matches);
+  $('vInstall').hidden = !!app;
+  merge(lsGet(KEY));
+  tab(pref.tab);
+  openDb(function () {
+    draw();
+    if (toArr().length) save();
+    var d = lsGet(DRAFT);
+    if (d && (d.q || d.b)) {
+      var x = d.id ? items['_' + d.id] : null;
+      if (!d.id || (x && !x.d)) openForm(x, d);
+    }
+  });
+  try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (e) {}
+  try { if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js'); } catch (e) {}
+})();
+</script>
+</body>
+</html>
